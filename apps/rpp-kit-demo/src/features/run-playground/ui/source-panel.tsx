@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { useSourceTab } from "#/features/playground/model/tabs.ts";
+import { useSourceTab } from "#/features/run-playground/model/tabs.ts";
 import { playground } from "#/shared/config/index.ts";
 
 import { Pane } from "./pane.tsx";

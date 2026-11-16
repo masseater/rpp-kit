@@ -1,8 +1,8 @@
 import { Array as Arr, Match, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { useOutput } from "#/features/playground/model/output.ts";
-import type { Entry, Output } from "#/features/playground/model/output.ts";
+import { useOutput } from "#/features/run-playground/model/output.ts";
+import type { Entry, Output } from "#/features/run-playground/model/output.ts";
 import { playground } from "#/shared/config/index.ts";
 
 import { ConsoleLine } from "./console-line.tsx";

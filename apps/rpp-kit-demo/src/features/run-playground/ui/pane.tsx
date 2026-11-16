@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Pane as PaneName } from "#/features/playground/model/mount.ts";
+import type { Pane as PaneName } from "#/features/run-playground/model/mount.ts";
 
 export const Pane = ({
   name,

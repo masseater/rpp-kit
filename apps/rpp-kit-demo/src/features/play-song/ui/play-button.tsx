@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { usePlayback, usePlaybackControls } from "#/features/playback/model/playback.ts";
+import { usePlayback, usePlaybackControls } from "#/features/play-song/model/playback.ts";
 import { transport } from "#/shared/config/index.ts";
 
 const labelOf = (playing: boolean): string => {
