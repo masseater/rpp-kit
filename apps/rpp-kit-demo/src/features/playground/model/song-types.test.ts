@@ -13,17 +13,18 @@ import {
 import { markerNamed, markersNamed, trackNamed } from "rpp-kit";
 import { beforeAll, describe, expect, expectTypeOf, it } from "vite-plus/test";
 
-import { song } from "./src/entities/song/model/song";
-import { createChecker } from "./src/features/playground/model/checker";
-import type { Checker } from "./src/features/playground/model/checker";
+import { song } from "#/entities/song/index.ts";
+
+import { createChecker } from "./checker.ts";
+import type { Checker } from "./checker.ts";
 
 const RPP_KIT = import.meta.glob<string>(
-  ["/node_modules/rpp-kit/package.json", "/node_modules/rpp-kit/src/*.ts", "!**/*.test.ts"],
+  ["/node_modules/rpp-kit/package.json", "/node_modules/rpp-kit/src/**/*.ts", "!**/*.test.ts"],
   { query: "?raw", import: "default", eager: true },
 );
 
 const MODEL = import.meta.glob<string>(
-  ["./src/entities/song/model/song.ts", "./src/entities/song/model/*.d.rpp.ts"],
+  ["/src/entities/song/model/song.ts", "/src/entities/song/model/*.d.rpp.ts"],
   { query: "?raw", import: "default", eager: true },
 );
 
@@ -44,7 +45,7 @@ const CM9_TIME = 16;
 
 const PROBE_PATH = "/probe.ts";
 
-const MODEL_DIRECTORY = "./src/entities/song/model/";
+const MODEL_DIRECTORY = "/src/entities/song/model/";
 
 const PROBE = pipe(
   [

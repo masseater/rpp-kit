@@ -3,11 +3,8 @@ import { Array as Arr, Effect, FileSystem, ManagedRuntime, Match, Path, pipe } f
 import { MappedCodeBuilder, stringIndexToPosition } from "ts-content-mapper";
 import type { PositionEncoding, TransformResult } from "ts-content-mapper";
 
-import { parseRpp } from "./parse.ts";
-import type { Param, ParseError } from "./parse.ts";
-import { outlineSong } from "./song.ts";
-import { segmentsOf } from "./virtual.ts";
-import type { Segment } from "./virtual.ts";
+import { parseRpp, outlineSong, segmentsOf } from "#/entities/song/index.ts";
+import type { Param, ParseError, Segment } from "#/entities/song/index.ts";
 
 export type Request = Readonly<{
   fileName: string;

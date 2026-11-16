@@ -2,8 +2,8 @@ import { NodeServices } from "@effect/platform-node";
 import { Effect, FileSystem, ManagedRuntime, Match, Schema, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
-import { mapRpp } from "./map.ts";
-import { readSong } from "./read.ts";
+import { readSong } from "#/entities/song/index.ts";
+import { mapRpp } from "#/features/map-rpp/index.ts";
 
 type Source = Readonly<{ id: string; content: string }>;
 

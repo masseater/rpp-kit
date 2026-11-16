@@ -1,7 +1,5 @@
-import { parseRpp } from "./parse.ts";
-import type { ParseError } from "./parse.ts";
-import { outlineSong } from "./song.ts";
-import { renderSegments, segmentsOf } from "./virtual.ts";
+import { parseRpp, outlineSong, renderSegments, segmentsOf } from "#/entities/song/index.ts";
+import type { ParseError } from "#/entities/song/index.ts";
 
 export type Mapped =
   | Readonly<{ status: "ok"; code: string }>
