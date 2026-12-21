@@ -10,6 +10,11 @@
       "matchDepTypes": ["engines"],
       "matchCurrentValue": "/^[<>=^~]/",
       "enabled": false
+    },
+    {
+      "description": "The demo type-checks in the browser with the WebAssembly build of the TypeScript compiler, which is published only under the next tag.",
+      "matchDepNames": ["typescript-wasm", "@typescript/typescript-wasip1-wasm"],
+      "followTag": "next"
     }
   ]
 }
