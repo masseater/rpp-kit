@@ -68,20 +68,8 @@ jobs:
           toolchain: none
       - run: vp run -r deploy:production
 
-  release:
-    needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - run: gh workflow run release.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-
   finished:
-    needs: [verify, deploy, release]
+    needs: [verify, deploy]
     if: always()
     permissions:
       actions: read
