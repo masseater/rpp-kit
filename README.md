@@ -6,7 +6,7 @@ Rpp Kit reads [REAPER](https://www.reaper.fm/) project files (`.rpp`) straight f
 
 ## Import a project
 
-With the plugin for [Vite](https://vite.dev), a `.rpp` file is an ES module, and the song arrives as plain values.
+With the plugin for [Vite](https://vite.dev), a `.rpp` file is an ES module, and the song arrives as plain values. The library is not published to npm and is used from a checkout of this repository.
 
 ```ts
 import { song } from "./intro.rpp";
