@@ -3,7 +3,7 @@ export const siteName = "rpp-kit";
 
 /** @hime5 rpp-kit-demo.content.hero */
 export const hero = {
-  href: "https://github.com/masseater/masseater.dev/tree/main/libs/rpp-kit",
+  href: "https://github.com/masseater/rpp-kit/tree/main/libs/rpp-kit",
 };
 
 /** @hime5 rpp-kit-demo.content.credit */

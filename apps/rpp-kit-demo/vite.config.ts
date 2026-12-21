@@ -1,5 +1,4 @@
 import { pathSiteConfig } from "@r_masseater/cloudflare-site/path-site-config";
-import { lapse } from "@r_masseater/workers-otel/lapse";
 import { rpp } from "rpp-kit/vite";
 import { defineConfig, mergeConfig } from "vite-plus";
 
@@ -29,6 +28,5 @@ export default mergeConfig(
         typecheck: "tsrs --runExternalCode",
       },
     },
-    plugins: [lapse()],
   }),
 );

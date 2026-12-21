@@ -1,6 +1,12 @@
 # rpp-kit
 
-REAPER のプロジェクトファイル（`.rpp`）を、MIDI へ書き出さずに TypeScript から直接読むためのキットである。`import { song } from "./song.rpp"` と書くと、テンポ・マーカー・トラック・MIDI のノートが値として手に入る。[デモ](https://masseater.dev/rpp-kit/)は GPLv3 で公開されているゲーム [Timmy Time Adventure](https://github.com/warrior-rockk/timmy-time-adventure) の `intro.rpp` を読み、セクションとノートを並べて鳴らす。この `.rpp` は GPLv3 のまま再配布している。
+Reads [REAPER](https://www.reaper.fm/) project files (`.rpp`) straight from TypeScript, without exporting MIDI first. Import a project as a module and the tempo, markers, tracks and MIDI notes arrive as values.
+
+The [demo](https://masseater.dev/rpp-kit/) reads `intro.rpp` of [Timmy Time Adventure](https://github.com/warrior-rockk/timmy-time-adventure), a game published under GPLv3, lists its sections and notes, and plays them. The `.rpp` stays under GPLv3 where it is redistributed.
+
+## Read a project
+
+`readSong` takes the text of a project and returns the song.
 
 ```ts
 import { readSong } from "rpp-kit";
@@ -15,4 +21,12 @@ for (const track of song.tracks) {
 }
 ```
 
-`rpp-kit/vite` のプラグインを入れると `.rpp` を import できる。Vite を通さない Node.js のスクリプトでは `node --import rpp-kit/register` で同じように import できる。TypeScript 7.1 ベータの content mapper（`tsc --runExternalCode`）を有効にすると、トラック名・マーカー名・テンポがリテラル型になる。無い名前や、`.rpp` が参照する音声ファイルの欠けは型エラーになる。oxlint の型検査はまだ content mapper を読めない（[tsgolint#1166](https://github.com/oxc-project/tsgolint/pull/1166)）ので、プラグインが同じ型を `.rpp` の隣に `.d.rpp.ts` として書き出す。
+## Import `.rpp` files
+
+With the plugin of `rpp-kit/vite` in the Vite config, `import { song } from "./song.rpp"` gives the same song as `readSong`. A Node.js script that does not go through [Vite](https://vite.dev) imports `.rpp` files the same way when it starts with `node --import rpp-kit/register`.
+
+## Check names with types
+
+Turn on the content mapper of [TypeScript](https://www.typescriptlang.org/) 7.1 (`tsc --runExternalCode`), implemented by [ts-content-mapper](https://www.npmjs.com/package/ts-content-mapper), and the names of tracks and markers and the tempo become literal types. A name that does not exist, or an audio file that the project points to and that is missing, is then a type error.
+
+[oxlint](https://oxc.rs/docs/guide/usage/linter) cannot read a content mapper yet ([tsgolint#1166](https://github.com/oxc-project/tsgolint/pull/1166)), so the plugin also writes the same types next to the `.rpp` as a `.d.rpp.ts` file.
