@@ -29,7 +29,6 @@
         "name": "@effect/language-service",
         "diagnostics": false,
         "allowedExperimentalApis": [
-          "@effect/ui-devtools",
           "@r_masseater/cloudflare-site",
           "@r_masseater/node-repo",
           "@r_masseater/plover",
@@ -38,12 +37,10 @@
           "rpp-kit-demo"
         ],
         "allowedUnstableApis": [
-          "@effect/atom-react",
           "@effect/opentelemetry",
           "@effect/platform-node",
           "@effect/platform-node-shared",
           "@effect/sql-d1/D1Client",
-          "@effect/ui-devtools",
           "@effect/vitest",
           "effect/Crypto",
           "effect/FileSystem",
@@ -65,7 +62,6 @@
           "effect/socket",
           "effect/sql",
           "effect/ui",
-          "med-db",
           "rpp-kit-demo"
         ]
       }
