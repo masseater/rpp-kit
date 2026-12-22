@@ -1,5 +1,5 @@
-import { List, Stack, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement, RegisteredTone } from "@r_masseater/plover/ui";
+import { List, Stack, Text, tones } from "@r_masseater/plover/ui";
+import type { Mark } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -9,11 +9,13 @@ import type { Entry, OutputValue } from "#/run-playground/output.ts";
 
 import { Panel, PanelBody, PanelLabel } from "./panel.ts";
 
+type RegisteredTone = Parameters<typeof Mark>[1]["tone"];
+
 /** @hime5 rpp-kit-demo.console-panel.kind-tone */
 const KIND_TONE: Readonly<Partial<Record<Entry["kind"], RegisteredTone>>> = {
-  warn: Tone.warning,
-  error: Tone.destructive,
-  type: Tone.destructive,
+  warn: tones().warning,
+  error: tones().destructive,
+  type: tones().destructive,
 };
 
 const entriesOf = (output: OutputValue): readonly Entry[] =>
@@ -25,7 +27,7 @@ const entriesOf = (output: OutputValue): readonly Entry[] =>
 const ConsoleLine = <Msg>({
   html,
   entry,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "li"> =>
+}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Text(html.li.key(String(entry.id)), { tone: KIND_TONE[entry.kind], preserve: true }).children(
     entry.text,
   );
@@ -33,7 +35,9 @@ const ConsoleLine = <Msg>({
 const consoleLines = <Msg>({
   html,
   output,
-}: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): readonly HtmlElement<Msg, "li">[] =>
+}: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): readonly ReturnType<
+  Html.H<Msg>["li"]["attr"]
+>[] =>
   pipe(
     entriesOf(output),
     Arr.map((entry) => ConsoleLine({ html, entry })),
@@ -42,7 +46,7 @@ const consoleLines = <Msg>({
 const ConsoleView = <Msg>({
   html,
   output,
-}: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Text(Stack(html.div, { gap: "xs", padding: "sm" }), { size: "xs", mono: true })
     .attr("role", "log")
     .children(
@@ -60,7 +64,7 @@ const ConsoleView = <Msg>({
 export const ConsolePanel = <Msg>({
   html,
   output,
-}: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Panel({
     html,
     height: { maxHeight: "md" },

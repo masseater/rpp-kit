@@ -1,5 +1,4 @@
 import { List, Split, Stack, Surface, Visible } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -19,7 +18,7 @@ export type ArrangementHandlers<Msg> = Readonly<{
 const Board = <Msg>({
   html,
   position,
-}: Readonly<{ html: Html.H<Msg>; position: number }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; position: number }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const strip = Split(html.li, { width: "xs", gap: "none" }).children(
     Visible(html.div, { from: "md" }),
     SectionStrip({ html, position }),
@@ -36,8 +35,9 @@ export const Arrangement = <Msg>({
   onToggle,
   onSeek,
   onPlayed,
-}: Readonly<{ html: Html.H<Msg>; playback: PlaybackValue }> &
-  ArrangementHandlers<Msg>): HtmlElement<Msg, "section"> =>
+}: Readonly<{ html: Html.H<Msg>; playback: PlaybackValue }> & ArrangementHandlers<Msg>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> =>
   Stack(html.section, { gap: "sm" })
     .onMount(SongPlayer({ run: playback.run }).pipe(Mount.map((event) => onPlayed(event))))
     .children(

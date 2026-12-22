@@ -1,12 +1,12 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Button, Cluster, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
 import { clockOf, song } from "#/song/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const labelOf = (playing: boolean): LocalizedText => {
   if (playing) {
@@ -32,7 +32,7 @@ export const Transport = <Msg>({
   position: number;
   playing: boolean;
   onToggle: Msg;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const clock = messages.text("clock", {
     position: clockOf(position),
     length: clockOf(song.length),

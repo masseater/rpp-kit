@@ -1,17 +1,17 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Split, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Number as Num, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
-import type { Note, Track } from "rpp-kit";
 
 import { messages } from "#/messages.ts";
 import { TimeCursor } from "#/play-song/index.ts";
 import { seriesOf, song } from "#/song/index.ts";
+import type { Note, Track } from "#/song/index.ts";
 
 import { noteRects } from "./note-rects.ts";
 import type { LaneNotes } from "./note-rects.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 rpp-kit-demo.lane.height */
 const HEIGHT = "40";
@@ -54,7 +54,9 @@ const LaneLabel = <Msg>({
   html,
   name,
   detail,
-}: Readonly<{ html: Html.H<Msg>; name: string; detail: LocalizedText }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; name: string; detail: LocalizedText }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> =>
   Stack(html.div, { gap: "none", padding: "xs" }).children(
     Text(html.div, { size: "xs", bold: true }).children(verbatim(name)),
     Text(html.div, { size: "xs", quiet: true }).children(detail),
@@ -88,7 +90,7 @@ const Lane = <Msg>({
   track: Track;
   notes: Option.Option<LaneNotes>;
   position: number;
-}>): HtmlElement<Msg, "li"> =>
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Split(html.li, { width: "xs", gap: "none" })
     .key(track.guid)
     .children(
@@ -109,7 +111,9 @@ const Lane = <Msg>({
 export const Lanes = <Msg>({
   html,
   position,
-}: Readonly<{ html: Html.H<Msg>; position: number }>): readonly HtmlElement<Msg, "li">[] =>
+}: Readonly<{ html: Html.H<Msg>; position: number }>): readonly ReturnType<
+  Html.H<Msg>["li"]["attr"]
+>[] =>
   pipe(
     LANES,
     Arr.map(({ track, notes }) => Lane({ html, track, notes, position })),

@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,7 +9,7 @@ import { Pane } from "./pane.ts";
 import { Panel, PanelBody, PanelLabel } from "./panel.ts";
 
 /** @stability experimental */
-export const GeneratedPanel = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+export const GeneratedPanel = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const note = messages.text("generatedNote");
   return Panel({
     html,

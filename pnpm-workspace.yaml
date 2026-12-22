@@ -11,51 +11,30 @@ fetchRetryMaxtimeout: 120000
 catalogMode: prefer
 
 catalog:
-  "@better-auth/passkey": 1.7.30
-  "@capsizecss/core": 4.1.4
-  "@capsizecss/metrics": 4.5.0
   "@codemirror/autocomplete": 6.20.4
   "@codemirror/lang-javascript": 6.2.5
   "@codemirror/lint": 6.9.8
   "@codemirror/state": 6.7.6
   "@codemirror/view": 6.44.3
-  "@effect/opentelemetry": 4.2.1
   "@effect/platform-node": 4.2.1
   "@effect/platform-node-shared": 4.2.1
   "@effect/vitest": 4.2.1
-  "@jridgewell/trace-mapping": 0.3.31
   "@opentelemetry/api": 1.10.0
-  "@opentelemetry/browser-instrumentation": 0.15.0
-  "@opentelemetry/browser-sdk": 0.11.0
-  "@opentelemetry/core": 3.2.0
-  "@opentelemetry/exporter-logs-otlp-http": 0.303.0
-  "@opentelemetry/otlp-transformer": 0.303.0
-  "@opentelemetry/sdk-logs": 3.2.0
-  "@opentelemetry/sdk-trace": 3.2.0
-  "@paper-design/shaders": 0.0.84
-  "@r_masseater/cloudflare-site": 0.1.2
-  "@r_masseater/msch": 0.195.4
-  "@r_masseater/node-repo": 0.17.1
-  "@r_masseater/og-card": 0.1.0
-  "@r_masseater/plover": 0.1.1
-  "@r_masseater/quinvaro": 0.2.1
-  "@r_masseater/web-vitals-flow": 0.12.4
-  "@r_masseater/workers-otel": 0.18.0
+  "@r_masseater/cloudflare-site": 0.3.3
+  "@r_masseater/lumbrixa": 0.1.0
+  "@r_masseater/msch": 0.199.1
+  "@r_masseater/og-card": 0.3.2
+  "@r_masseater/plover": 0.5.3
+  "@r_masseater/quinvaro": 0.5.0
+  "@r_masseater/web-vitals-flow": 0.15.0
+  "@r_masseater/workers-otel": 0.20.0
   "@resvg/resvg-js": 2.6.2
-  "@rolldown/pluginutils": 1.1.2
-  "@sentry/browser": 11.28.0
   "@types/node": 26.6.12
   "@typescript/typescript-wasip1-wasm": 7.2.0-dev.20261217.1
-  axe-core: 4.14.1
   codemirror: 6.0.2
   comlink: 4.4.2
-  fontaine: 1.1.1
   happy-dom: 21.0.4
-  jose: 6.3.1
-  lightningcss: 1.33.0
-  lucide: 1.94.0
   miniflare: 5.20261216.0
-  oxfmt: 0.83.0
   oxlint-tsgolint: 7.1.2000
   parse5: 8.1.1
   playwright-core: 1.66.1
@@ -70,7 +49,6 @@ catalogs:
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
     "@effect/tsgo": 0.79.0
     alchemy: 2.0.0-beta.88
-    better-auth: 1.7.30
     effect: 4.2.1
     fallow: 3.58.0
     fallow-type-aware: 3.58.0
@@ -83,10 +61,11 @@ overrides:
   glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
 allowBuilds:
-  "@r_masseater/vite-plus-adopt": true
   workerd: true
 permissions:
   "@r_masseater/cloudflare-site":
+    skills: true
+  "@r_masseater/lumbrixa":
     skills: true
   "@r_masseater/msch":
     skills: true
@@ -97,8 +76,6 @@ permissions:
   "@r_masseater/plover":
     skills: true
   "@r_masseater/quinvaro":
-    skills: true
-  "@r_masseater/vite-plus-adopt":
     skills: true
   "@r_masseater/web-vitals-flow":
     skills: true

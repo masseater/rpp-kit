@@ -1,6 +1,5 @@
 import { Effect, FiberHandle, Match, Ref } from "effect";
 import { mapRpp } from "rpp-kit";
-import type { Mapped } from "rpp-kit";
 
 import { playground } from "#/config/index.ts";
 import { songSource as source } from "#/song/index.ts";
@@ -20,8 +19,8 @@ export type Panes = Readonly<{ rpp: HTMLElement; generated: HTMLElement; main: H
  */
 export type Session = Readonly<{ panes: Panes; report: Report }>;
 
-const codeOf = (mapped: Mapped): string =>
-  Match.value(mapped).pipe(
+const declaration = (): string =>
+  Match.value(mapRpp(source)).pipe(
     Match.discriminatorsExhaustive("status")({
       ok: ({ code }) => code,
       error: () => "",
@@ -30,7 +29,7 @@ const codeOf = (mapped: Mapped): string =>
 
 /** @stability experimental */
 export const runPlayground = Effect.fn(function* runPlayground({ panes, report }: Session) {
-  const code = codeOf(mapRpp(source));
+  const code = declaration();
   const worker = yield* checkerThread(code);
   const song = yield* songOf(source).pipe(Effect.flatMap((json) => Ref.make(json)));
   const fork = yield* FiberHandle.makeRuntime<never>();

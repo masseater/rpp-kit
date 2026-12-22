@@ -1,4 +1,4 @@
-import { defineMessages, msg } from "@r_masseater/plover";
+import { defineMessages, pluralMessage } from "@r_masseater/plover";
 
 /**
  * @hime5 rpp-kit-demo.messages.messages
@@ -17,7 +17,7 @@ export const messages = defineMessages({
     bpm: { ja: "{$bpm} BPM" },
     meter: { ja: "{$numerator}/{$denominator}" },
     clock: { ja: "{$position} / {$length}" },
-    notes: { ja: msg.plural("count", { other: "{$count} ノート" }) },
+    notes: { ja: pluralMessage("count", { other: "{$count} ノート" }) },
     console: { ja: "コンソール" },
     generatedNote: { ja: "自動生成" },
     pending: { ja: "実行中" },
