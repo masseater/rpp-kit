@@ -1,9 +1,8 @@
 import { Series } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
-import type { Note } from "rpp-kit";
 
-import type { TrackSeries } from "#/song/index.ts";
+import type { Note, TrackSeries } from "#/song/index.ts";
 
 /** @hime5 rpp-kit-demo.note-rects.min-width */
 const MIN_WIDTH = 0.05;

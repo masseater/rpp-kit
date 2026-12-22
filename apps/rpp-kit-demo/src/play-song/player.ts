@@ -1,7 +1,7 @@
 import { Array as Arr, Duration, Effect, Option, Order, Ref, Stream, pipe } from "effect";
-import type { Note } from "rpp-kit";
 
 import { song } from "#/song/index.ts";
+import type { Note } from "#/song/index.ts";
 
 import { createEngine, play } from "./engine.ts";
 import type { Engine } from "./engine.ts";

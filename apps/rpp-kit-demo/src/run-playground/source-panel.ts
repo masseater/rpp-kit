@@ -1,6 +1,6 @@
 import { verbatim } from "@r_masseater/plover";
 import { Button, Cluster, Stack, Text } from "@r_masseater/plover/ui";
-import type { ButtonVariant, HtmlElement } from "@r_masseater/plover/ui";
+import type { ButtonLink } from "@r_masseater/plover/ui";
 import { Array as Arr, Function, Option, pipe } from "effect";
 import { Command } from "effect/ui";
 import type { Component } from "effect/ui";
@@ -12,6 +12,8 @@ import type { SourceTabValue } from "#/run-playground/tabs.ts";
 
 import { Pane } from "./pane.ts";
 import { Panel, PanelBody } from "./panel.ts";
+
+type ButtonVariant = NonNullable<Parameters<typeof ButtonLink>[1]["variant"]>;
 
 /** @hime5 rpp-kit-demo.source-panel.source-tab-ref */
 const SourceTabRef = Html.ref("SourceTab", "button");
@@ -64,7 +66,7 @@ const TabButton = <Msg>({
   name,
   onChoose,
   onMove,
-}: TabInput<Msg> & Readonly<{ name: SourceTabValue }>): HtmlElement<Msg, "button"> =>
+}: TabInput<Msg> & Readonly<{ name: SourceTabValue }>): ReturnType<Html.H<Msg>["button"]["attr"]> =>
   Text(Button(html, { onPress: onChoose(name), variant: variantOf(tab === name), size: "sm" }), {
     mono: true,
   })
@@ -86,9 +88,8 @@ const TabPane = <Msg>({
   html,
   tab,
   name,
-}: Readonly<{ html: Html.H<Msg>; tab: SourceTabValue; name: SourceTabValue }>): HtmlElement<
-  Msg,
-  "div"
+}: Readonly<{ html: Html.H<Msg>; tab: SourceTabValue; name: SourceTabValue }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
 > =>
   Stack(html.div.key(name), { gap: "none" })
     .attrs({
@@ -98,20 +99,25 @@ const TabPane = <Msg>({
     })
     .children(Pane({ html, name }));
 
-const tabButtons = <Msg>(input: TabInput<Msg>): readonly HtmlElement<Msg, "button">[] =>
+const tabButtons = <Msg>(
+  input: TabInput<Msg>,
+): readonly ReturnType<Html.H<Msg>["button"]["attr"]>[] =>
   pipe(
     SOURCE_TABS,
     Arr.map((name) => TabButton({ ...input, name })),
   );
 
-const tabPanes = <Msg>({ html, tab }: TabInput<Msg>): readonly HtmlElement<Msg, "div">[] =>
+const tabPanes = <Msg>({
+  html,
+  tab,
+}: TabInput<Msg>): readonly ReturnType<Html.H<Msg>["div"]["attr"]>[] =>
   pipe(
     SOURCE_TABS,
     Arr.map((name) => TabPane({ html, tab, name })),
   );
 
 /** @stability experimental */
-export const SourcePanel = <Msg>(input: TabInput<Msg>): HtmlElement<Msg, "div"> =>
+export const SourcePanel = <Msg>(input: TabInput<Msg>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Panel({
     html: input.html,
     height: { height: "lg" },

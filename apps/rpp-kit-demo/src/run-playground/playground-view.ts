@@ -1,5 +1,4 @@
 import { Grid, Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -26,7 +25,7 @@ export const Playground = <Msg>({
   output: OutputValue;
   onReport: (output: OutputValue) => Msg;
 }> &
-  TabHandlers<Msg>): HtmlElement<Msg, "section"> =>
+  TabHandlers<Msg>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Stack(html.section, { gap: "sm" })
     .onMount(PlaygroundMount().pipe(Mount.map((reported) => onReport(reported))))
     .children(

@@ -1,6 +1,5 @@
-import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 import { mapRpp } from "rpp-kit";
-import { declarationPath } from "rpp-kit/vite";
 import { describe, expect, it } from "vite-plus/test";
 
 /** @hime5 rpp-kit-demo.declarations.test.sources */
@@ -16,6 +15,8 @@ const DECLARATIONS = import.meta.glob<string>("./*.d.rpp.ts", {
   import: "default",
   eager: true,
 });
+
+const declarationPath = (path: string): string => pipe(path, Str.replace(".rpp", ".d.rpp.ts"));
 
 describe(".d.rpp.ts", () => {
   it.each(

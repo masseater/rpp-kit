@@ -1,5 +1,4 @@
 import { Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { PaneName } from "./playground-mount.ts";
@@ -8,5 +7,5 @@ import type { PaneName } from "./playground-mount.ts";
 export const Pane = <Msg>({
   html,
   name,
-}: Readonly<{ html: Html.H<Msg>; name: PaneName }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; name: PaneName }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stack(html.div, { gap: "none" }).attr("data-pane", name);

@@ -2,7 +2,7 @@
 
 ![Rpp Kit logo](.github/logo.svg)
 
-Rpp Kit reads [REAPER](https://www.reaper.fm/) project files (`.rpp`) straight from TypeScript, so the tempo, markers, tracks and MIDI notes of a song become values in a program without exporting MIDI first. A browser demo on [masseater.dev](https://masseater.dev) loads a project, lists its sections and notes, and plays it.
+Rpp Kit reads [REAPER](https://www.reaper.fm/) project files (`.rpp`) straight from TypeScript, so the tempo, markers, tracks and MIDI notes of a song become values in a program without exporting MIDI first. A browser demo on [masseater.dev](https://masseater.dev/rpp-kit/) loads a project, lists its sections and notes, and plays it.
 
 ## Import a project
 

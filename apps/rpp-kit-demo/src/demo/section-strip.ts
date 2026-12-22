@@ -2,10 +2,10 @@ import { verbatim } from "@r_masseater/plover";
 import { Series, Text, Visible } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
-import type { Section } from "rpp-kit";
 
 import { Playhead } from "#/play-song/index.ts";
 import { percentOf, seriesOf, song } from "#/song/index.ts";
+import type { Section } from "#/song/index.ts";
 
 /** @hime5 rpp-kit-demo.section-strip.label-offset */
 const LABEL_OFFSET = "4";

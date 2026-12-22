@@ -1,5 +1,6 @@
 import { Array as Arr, Match, Record as Rec, String as Str, pipe } from "effect";
-import type { Note } from "rpp-kit";
+
+import type { Note } from "#/song/index.ts";
 
 /** @hime5 rpp-kit-demo.engine.voice */
 export type Voice = Readonly<{

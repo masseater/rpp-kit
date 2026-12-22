@@ -1,14 +1,13 @@
-import type { Segment } from "@r_masseater/node-repo/mapped-import";
-import { renderSegments } from "@r_masseater/node-repo/mapped-import";
-import { Array as Arr, pipe, Match, String as Str } from "effect";
+import { declarationText } from "@r_masseater/lumbrixa/declaration";
+import { Array as Arr, pipe, String as Str } from "effect";
 import { expect, test } from "vite-plus/test";
 
+import { declarationOf } from "./declaration.ts";
 import type { SongOutline } from "./outline.ts";
 import { parseRpp } from "./parse.ts";
 import { markerNamed, markersNamed, readSong, trackNamed, tracksNamed } from "./read.ts";
 import { fromSong, songOf } from "./song.fixture.ts";
 import { outlineSong } from "./song.ts";
-import { segmentsOf } from "./virtual.ts";
 
 /** @hime5 rpp-kit.song.test.small-rpp */
 const SMALL_RPP = `
@@ -48,17 +47,6 @@ const SMALL_RPP = `
 const sourceOf = ({ start, end }: Readonly<{ start: number; end: number }>): string =>
   pipe(SMALL_RPP, Str.slice(start, end));
 
-const atomsOf = (segments: readonly Segment[]): readonly string[] =>
-  pipe(
-    segments,
-    Arr.flatMap((segment) =>
-      Match.value(segment).pipe(
-        Match.when({ kind: "atom" }, (atom) => [sourceOf(atom)]),
-        Match.orElse(() => []),
-      ),
-    ),
-  );
-
 const outlineOf = (source: string): SongOutline => {
   const parsed = parseRpp(source);
   if (parsed.status === "error") {
@@ -69,11 +57,11 @@ const outlineOf = (source: string): SongOutline => {
 
 const outline = (): SongOutline => outlineOf(SMALL_RPP);
 
-const render = (segments: readonly Segment[]): string =>
-  renderSegments({ content: SMALL_RPP, segments });
+const render = (): string =>
+  declarationText({ content: SMALL_RPP, declaration: declarationOf(outline()) });
 
 test("テンポとマーカー名を、.rpp の文字に対応づけたリテラル型にする", () => {
-  const code = render(segmentsOf({ outline: outline(), missing: [] }));
+  const code = render();
 
   expect(code).toContain("readonly bpm: 120; readonly numerator: 3; readonly denominator: 4");
   expect(code).toContain(
@@ -84,18 +72,10 @@ test("テンポとマーカー名を、.rpp の文字に対応づけたリテラ
   );
 });
 
-test("無い素材のファイルごとに、そのパラメーターへ対応づけた assetExists の呼び出しを置く", () => {
+test("素材のファイルを、.rpp の中の位置と一緒に挙げる", () => {
   const { files } = outline();
-  const segments = segmentsOf({ outline: outline(), missing: files });
 
-  expect(atomsOf(segments)).toStrictEqual(["vocal take.wav"]);
-  expect(render(segments)).toContain('assetExists("vocal take.wav");');
-});
-
-test("素材がそろっていれば assetExists を呼ばない", () => {
-  const segments = segmentsOf({ outline: outline(), missing: [] });
-
-  expect(atomsOf(segments)).toStrictEqual([]);
+  expect(pipe(files, Arr.map(sourceOf))).toStrictEqual(["vocal take.wav"]);
 });
 
 test("テンポと拍子とサンプルレートを読む", () => {

@@ -1,8 +1,10 @@
-import type { Marker, Region, Section, TempoPoint, Track } from "rpp-kit";
-declare function assetExists(file: "このパスに素材のファイルがありません"): void;
+import type { readSong } from "rpp-kit";
+type Song = ReturnType<typeof readSong>;
+type Marker = Song["markers"][number];
+type Track = Song["tracks"][number];
 export declare const song: {
   readonly tempo: { readonly bpm: 120.0000000000; readonly numerator: 4; readonly denominator: 4 };
-  readonly tempoMap: readonly TempoPoint[];
+  readonly tempoMap: Song["tempoMap"];
   readonly sampleRate: 44100;
   readonly length: number;
   readonly markers: readonly [
@@ -32,8 +34,8 @@ export declare const song: {
     Marker & { readonly name: "Fm9"; readonly time: 144 },
     Marker & { readonly name: "Gm9"; readonly time: 152 },
   ];
-  readonly regions: readonly Region[];
-  readonly sections: readonly Section[];
+  readonly regions: Song["regions"];
+  readonly sections: Song["sections"];
   readonly tracks: readonly [
     Track & { readonly index: 0; readonly name: "Midi GM" },
     Track & { readonly index: 1; readonly name: "Bass    (BB)" },
