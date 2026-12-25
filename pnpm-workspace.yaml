@@ -15,26 +15,26 @@ catalog:
   "@codemirror/lang-javascript": 6.2.5
   "@codemirror/lint": 6.9.8
   "@codemirror/state": 6.7.6
-  "@codemirror/view": 6.44.3
+  "@codemirror/view": 6.44.4
   "@effect/platform-node": 4.2.2
   "@effect/platform-node-shared": 4.2.2
   "@effect/vitest": 4.2.2
   "@opentelemetry/api": 1.10.0
-  "@r_masseater/cloudflare-site": 0.3.5
-  "@r_masseater/lumbrixa": 0.1.0
+  "@r_masseater/cloudflare-site": 0.4.1
+  "@r_masseater/lumbrixa": 0.1.1
   "@r_masseater/msch": 0.203.0
   "@r_masseater/og-card": 0.3.2
-  "@r_masseater/plover": 0.5.5
+  "@r_masseater/plover": 0.6.1
   "@r_masseater/quinvaro": 0.5.1
-  "@r_masseater/web-vitals-flow": 0.15.1
-  "@r_masseater/workers-otel": 0.20.1
+  "@r_masseater/web-vitals-flow": 0.15.2
+  "@r_masseater/workers-otel": 0.20.2
   "@resvg/resvg-js": 2.6.2
   "@types/node": 26.6.12
   "@typescript/typescript-wasip1-wasm": 7.2.0-dev.20261217.1
   codemirror: 6.0.2
   comlink: 4.4.2
   happy-dom: 21.0.4
-  miniflare: 5.20261216.0
+  miniflare: 5.20261217.1
   oxlint-tsgolint: 7.1.2000
   parse5: 8.1.1
   playwright-core: 1.66.1
