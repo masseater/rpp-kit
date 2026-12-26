@@ -22,10 +22,10 @@ catalog:
   "@opentelemetry/api": 1.10.0
   "@r_masseater/cloudflare-site": 0.4.1
   "@r_masseater/lumbrixa": 0.1.1
-  "@r_masseater/msch": 0.203.0
+  "@r_masseater/msch": 0.205.3
   "@r_masseater/og-card": 0.3.2
   "@r_masseater/plover": 0.6.1
-  "@r_masseater/quinvaro": 0.5.1
+  "@r_masseater/quinvaro": 0.5.3
   "@r_masseater/web-vitals-flow": 0.15.2
   "@r_masseater/workers-otel": 0.20.2
   "@resvg/resvg-js": 2.6.2
