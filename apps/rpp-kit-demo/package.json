@@ -40,7 +40,6 @@
     "miniflare": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
-    "react": "catalog:",
     "satori": "catalog:",
     "tsrs": "catalog:stack",
     "typescript": "catalog:stack",
