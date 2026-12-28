@@ -60,8 +60,6 @@ const MUTED_EVENTS: ReadonlySet<string> = new Set(["Em", "em"]);
 /** @hime5 rpp-kit.midi.extended-events */
 const EXTENDED_EVENTS: ReadonlySet<string> = new Set(["X", "x", "Xm", "xm"]);
 
-const byStart = Order.mapInput(Order.Number, (note: SourceNote) => note.start);
-
 const hexAt =
   (index: number) =>
   (params: readonly Param[]): number =>
@@ -157,7 +155,10 @@ export const midiNotes = (source: Chunk): MidiClip => {
     state = apply(event)(state);
   }
   return {
-    notes: Arr.sortWith(Seq.toReadonlyArray(state.notes), (note) => note, byStart),
+    notes: state.notes.pipe(
+      Seq.toReadonlyArray,
+      Arr.sortWith(({ start }) => start, Order.Number),
+    ),
     length: Option.match(Arr.last(timed), { onNone: () => ZERO, onSome: ({ beat }) => beat }),
   };
 };
