@@ -1,4 +1,4 @@
-import { defineFormat } from "@r_masseater/lumbrixa";
+import { defineFormat } from "@r_masseater/content-modules";
 import { Array as Arr, Effect, FileSystem, Path, Schema, pipe } from "effect";
 
 import { declarationOf, outlineSong, parseRpp } from "#/song/index.ts";

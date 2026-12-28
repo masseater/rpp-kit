@@ -21,7 +21,7 @@ catalog:
   "@effect/vitest": 4.2.2
   "@opentelemetry/api": 1.10.0
   "@r_masseater/cloudflare-site": 0.5.0
-  "@r_masseater/lumbrixa": 0.1.1
+  "@r_masseater/content-modules": 0.1.0
   "@r_masseater/msch": 0.203.0
   "@r_masseater/og-card": 0.4.0
   "@r_masseater/plover": 0.6.3
@@ -64,7 +64,7 @@ allowBuilds:
 permissions:
   "@r_masseater/cloudflare-site":
     skills: true
-  "@r_masseater/lumbrixa":
+  "@r_masseater/content-modules":
     skills: true
   "@r_masseater/msch":
     skills: true

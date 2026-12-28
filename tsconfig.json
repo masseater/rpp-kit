@@ -29,7 +29,7 @@
         "diagnostics": false,
         "allowedExperimentalApis": [
           "@r_masseater/cloudflare-site",
-          "@r_masseater/lumbrixa",
+          "@r_masseater/content-modules",
           "@r_masseater/node-repo",
           "@r_masseater/plover",
           "@r_masseater/workers-otel/security-headers",
