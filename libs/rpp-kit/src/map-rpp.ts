@@ -1,4 +1,4 @@
-import { declarationText } from "@r_masseater/lumbrixa/declaration";
+import { declarationText } from "@r_masseater/content-modules/declaration";
 
 import { declarationOf, outlineSong, parseRpp } from "#/song/index.ts";
 import type { ParseError } from "#/song/index.ts";

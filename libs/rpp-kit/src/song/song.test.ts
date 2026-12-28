@@ -1,4 +1,4 @@
-import { declarationText } from "@r_masseater/lumbrixa/declaration";
+import { declarationText } from "@r_masseater/content-modules/declaration";
 import { Array as Arr, pipe, String as Str } from "effect";
 import { expect, test } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import type { declarationText } from "@r_masseater/lumbrixa/declaration";
+import type { declarationText } from "@r_masseater/content-modules/declaration";
 import { toJson } from "@r_masseater/quinvaro";
 import { Array as Arr, Option, pipe } from "effect";
 
