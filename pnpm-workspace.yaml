@@ -20,14 +20,14 @@ catalog:
   "@effect/platform-node-shared": 4.2.2
   "@effect/vitest": 4.2.2
   "@opentelemetry/api": 1.10.0
-  "@r_masseater/cloudflare-site": 0.7.2
+  "@r_masseater/cloudflare-site": 0.7.3
   "@r_masseater/content-modules": 0.1.2
-  "@r_masseater/msch": 0.214.0
-  "@r_masseater/og-card": 0.4.1
-  "@r_masseater/plover": 0.9.4
+  "@r_masseater/msch": 0.216.3
+  "@r_masseater/og-card": 0.4.2
+  "@r_masseater/plover": 0.10.0
   "@r_masseater/quinvaro": 0.5.5
   "@r_masseater/web-vitals-flow": 0.15.8
-  "@r_masseater/workers-otel": 0.22.1
+  "@r_masseater/workers-otel": 0.23.0
   "@resvg/resvg-js": 2.6.2
   "@types/node": 26.6.12
   "@typescript/typescript-wasip1-wasm": 7.2.0-dev.20261217.1
