@@ -217,8 +217,8 @@ catalogs:
       specifier: 0.1.2
       version: 0.1.2
     '@r_masseater/msch':
-      specifier: 0.213.0
-      version: 0.213.0
+      specifier: 0.213.1
+      version: 0.213.1
     '@r_masseater/og-card':
       specifier: 0.4.1
       version: 0.4.1
@@ -325,7 +325,7 @@ importers:
         version: 0.80.0
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.213.0(7d0ee1cf64436aeac57ba2c0f62ef6da)
+        version: 0.213.1(7d0ee1cf64436aeac57ba2c0f62ef6da)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -2423,8 +2423,8 @@ packages:
       tsrs: '>=7.1.0-beta.tsrs7'
       vite-plus: '>=1.10.0'
 
-  '@r_masseater/msch@0.213.0':
-    resolution: {integrity: sha512-1ZhQngLVI5LvpuIWyBOJmgLgVw7uQuFUoeIDVEXkzad3lziuDNvrbIcpffGfnw0FO7D2LqSMu6UbxVxXA8gpWQ==}
+  '@r_masseater/msch@0.213.1':
+    resolution: {integrity: sha512-nfKFE2isR1Iq5TgihvSAsvs/Ks3kxtrb5qf3HAnxYh6DWU7IWL7fesiikx5z2jQE+nheuxJTrY+ByH8SowUkxw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -8822,7 +8822,7 @@ snapshots:
       tsrs: 7.1.0
       vite-plus: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1)
 
-  '@r_masseater/msch@0.213.0(7d0ee1cf64436aeac57ba2c0f62ef6da)':
+  '@r_masseater/msch@0.213.1(7d0ee1cf64436aeac57ba2c0f62ef6da)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
