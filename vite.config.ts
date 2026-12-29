@@ -4,9 +4,6 @@ export default defineConfig({
   msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
   fallow: {
     production: true,
-    rules: {
-      "coverage-gaps": "off",
-    },
   },
   run: { cache: { remote: { url: "https://task-cache.masseater.dev/projects" } } },
   skills: {
