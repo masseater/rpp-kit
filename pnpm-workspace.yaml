@@ -22,7 +22,7 @@ catalog:
   "@opentelemetry/api": 1.10.0
   "@r_masseater/cloudflare-site": 0.7.2
   "@r_masseater/content-modules": 0.1.2
-  "@r_masseater/msch": 0.212.12
+  "@r_masseater/msch": 0.213.0
   "@r_masseater/og-card": 0.4.1
   "@r_masseater/plover": 0.9.4
   "@r_masseater/quinvaro": 0.5.5
@@ -48,8 +48,8 @@ catalogs:
     "@effect/tsgo": 0.80.0
     alchemy: 2.0.0-beta.88
     effect: 4.2.2
-    fallow: 3.59.1
-    fallow-type-aware: 3.59.1
+    fallow: 4.1.0
+    fallow-type-aware: 4.1.0
     tsrs: 7.1.0
     typescript: 7.1.2
     vite-plus: 1.12.0
