@@ -16,9 +16,9 @@ catalog:
   "@codemirror/lint": 6.9.8
   "@codemirror/state": 6.7.6
   "@codemirror/view": 6.44.5
-  "@effect/platform-node": 4.2.2
-  "@effect/platform-node-shared": 4.2.2
-  "@effect/vitest": 4.2.2
+  "@effect/platform-node": 4.2.3
+  "@effect/platform-node-shared": 4.2.3
+  "@effect/vitest": 4.2.3
   "@opentelemetry/api": 1.10.0
   "@r_masseater/cloudflare-site": 0.7.5
   "@r_masseater/content-modules": 0.1.2
@@ -47,7 +47,7 @@ catalogs:
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
     "@effect/tsgo": 0.81.1
     alchemy: 2.0.0-beta.88
-    effect: 4.2.2
+    effect: 4.2.3
     fallow: 4.1.0
     fallow-type-aware: 4.1.0
     tsrs: 7.1.0
