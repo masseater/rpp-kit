@@ -45,7 +45,7 @@ catalogs:
   stack:
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
-    "@effect/tsgo": 0.81.0
+    "@effect/tsgo": 0.81.1
     alchemy: 2.0.0-beta.88
     effect: 4.2.2
     fallow: 4.1.0
