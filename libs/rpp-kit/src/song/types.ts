@@ -8,8 +8,13 @@ export type Source =
   | Readonly<{ kind: "video"; file: string }>
   | Readonly<{ kind: "other"; type: string }>;
 
-/** @hime5 rpp-kit.types.item */
-export type Item = Readonly<{ name: string; position: number; length: number; source: Source }>;
+/** @hime5 rpp-kit.types.media-item */
+export type MediaItem = Readonly<{
+  name: string;
+  position: number;
+  length: number;
+  source: Source;
+}>;
 
 /** @hime5 rpp-kit.types.fx-param */
 export type FxParam = Readonly<{ slider: number; value: number | string }>;
@@ -27,7 +32,7 @@ export type Track = Readonly<{
   index: number;
   guid: string;
   name: string;
-  items: readonly Item[];
+  items: readonly MediaItem[];
   fx: readonly Fx[];
 }>;
 

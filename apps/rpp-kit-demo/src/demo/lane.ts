@@ -3,10 +3,10 @@ import { Split, Stack, Text } from "@r_masseater/plover/ui";
 import { Array as Arr, Number as Num, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { TimeCursor } from "#/demo/play-song/index.ts";
+import { seriesOf, song } from "#/demo/song/index.ts";
+import type { Note, Track } from "#/demo/song/index.ts";
 import { messages } from "#/messages.ts";
-import { TimeCursor } from "#/play-song/index.ts";
-import { seriesOf, song } from "#/song/index.ts";
-import type { Note, Track } from "#/song/index.ts";
 
 import { noteRects } from "./note-rects.ts";
 import type { LaneNotes } from "./note-rects.ts";

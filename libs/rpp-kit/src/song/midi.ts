@@ -9,7 +9,7 @@ import {
   pipe,
 } from "effect";
 
-import { PARAM_INDEX, ZERO, numberOr, paramOf } from "./nodes.ts";
+import { PARAM_INDEX, ORIGIN, numberOr, paramOf } from "./nodes.ts";
 import type { Chunk, Line, Node, Param } from "./parse.ts";
 
 /** @hime5 rpp-kit.midi.source-note */
@@ -36,8 +36,11 @@ type MidiState = Readonly<{
 /** @hime5 rpp-kit.midi.default-ticks-per-quarter */
 const DEFAULT_TICKS_PER_QUARTER = 960;
 
-/** @hime5 rpp-kit.midi.hex */
-const HEX = 16;
+/** @hime5 rpp-kit.midi.hex-radix */
+const HEX_RADIX = 16;
+
+/** @hime5 rpp-kit.midi.channel-count */
+const CHANNEL_COUNT = 16;
 
 /** @hime5 rpp-kit.midi.initial-total */
 const INITIAL_TOTAL = 1;
@@ -65,18 +68,18 @@ const hexAt =
   (params: readonly Param[]): number =>
     pipe(
       Arr.get(params, index),
-      Option.map((param) => Number.parseInt(param.text, HEX)),
+      Option.map((param) => Number.parseInt(param.text, HEX_RADIX)),
       Option.filter((value) => !Number.isNaN(value)),
-      Option.getOrElse(() => ZERO),
+      Option.getOrElse(() => ORIGIN),
     );
 
-const ticksOf = (node: Node): number => numberOr(ZERO)(Arr.get(node.params, PARAM_INDEX.first));
+const ticksOf = (node: Node): number => numberOr(ORIGIN)(Arr.get(node.params, PARAM_INDEX.first));
 
 const eventOf = (line: Line): Event => {
   const status = hexAt(PARAM_INDEX.second)(line.params);
   return {
     ticks: ticksOf(line),
-    kind: status - (status % HEX),
+    kind: status - (status % CHANNEL_COUNT),
     pitch: hexAt(PARAM_INDEX.third)(line.params),
     velocity: hexAt(PARAM_INDEX.fourth)(line.params),
   };
@@ -85,8 +88,8 @@ const eventOf = (line: Line): Event => {
 const silentOf = (node: Node): Event => ({
   ticks: ticksOf(node),
   kind: SILENT,
-  pitch: ZERO,
-  velocity: ZERO,
+  pitch: ORIGIN,
+  velocity: ORIGIN,
 });
 
 const eventsOf = (node: Node): readonly Event[] =>
@@ -123,7 +126,7 @@ const apply =
   (timed: Timed) =>
   (state: MidiState): MidiState =>
     Match.value(timed.event).pipe(
-      Match.when({ kind: NOTE_ON, velocity: Num.isGreaterThan(ZERO) }, (event) => ({
+      Match.when({ kind: NOTE_ON, velocity: Num.isGreaterThan(ORIGIN) }, (event) => ({
         ...state,
         open: Rec.set(state.open, String(event.pitch), {
           start: timed.beat,
@@ -141,7 +144,7 @@ const timedEvents = (source: Chunk): readonly Timed[] => {
     paramOf({ chunk: source, token: "HASDATA", index: PARAM_INDEX.second }),
   );
   const events = pipe(source.children, Arr.flatMap(eventsOf));
-  const ticks = Arr.scan(events, ZERO, (total, event) => total + event.ticks);
+  const ticks = Arr.scan(events, ORIGIN, (total, event) => total + event.ticks);
   return Arr.zipWith(events, Arr.drop(ticks, INITIAL_TOTAL), (event, total) => ({
     event,
     beat: total / ticksPerQuarter,
@@ -159,6 +162,6 @@ export const midiNotes = (source: Chunk): MidiClip => {
       Seq.toReadonlyArray,
       Arr.sortWith(({ start }) => start, Order.Number),
     ),
-    length: Option.match(Arr.last(timed), { onNone: () => ZERO, onSome: ({ beat }) => beat }),
+    length: Option.match(Arr.last(timed), { onNone: () => ORIGIN, onSome: ({ beat }) => beat }),
   };
 };

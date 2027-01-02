@@ -69,8 +69,8 @@ const OPEN = "<";
 /** @hime5 rpp-kit.parse.close */
 const CLOSE = ">";
 
-/** @hime5 rpp-kit.parse.last */
-const LAST = 1;
+/** @hime5 rpp-kit.parse.top-frame-count */
+const TOP_FRAME_COUNT = 1;
 
 /** @hime5 rpp-kit.parse.empty-state */
 const EMPTY_STATE: State = { stack: [], root: Option.none(), error: Option.none() };
@@ -107,7 +107,7 @@ const withTop = (state: State, node: Node): State =>
     onNone: () => state,
     onSome: (top) => ({
       ...state,
-      stack: Arr.append(Arr.dropRight(state.stack, LAST), {
+      stack: Arr.append(Arr.dropRight(state.stack, TOP_FRAME_COUNT), {
         ...top,
         children: Seq.append(top.children, node),
       }),
@@ -142,7 +142,7 @@ const closeChunk = (state: State, line: Span): State =>
         children: Seq.toReadonlyArray(frame.children),
         end: line.end,
       };
-      const rest = { ...state, stack: Arr.dropRight(state.stack, LAST) };
+      const rest = { ...state, stack: Arr.dropRight(state.stack, TOP_FRAME_COUNT) };
       return Option.match(Arr.last(rest.stack), {
         onNone: () => ({ ...rest, root: Option.some(chunk) }),
         onSome: () => withTop(rest, chunk),

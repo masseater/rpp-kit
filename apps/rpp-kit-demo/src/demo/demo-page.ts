@@ -2,8 +2,14 @@ import { Main } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
-import { Playback, STOPPED, played, sought, toggled } from "#/play-song/index.ts";
-import { Output, Playground, SourceTab, focusSourceTab } from "#/run-playground/index.ts";
+import { Playback, STOPPED, played, sought, toggled } from "#/demo/play-song/index.ts";
+import {
+  Output,
+  Playground,
+  SOURCE_TAB,
+  SourceTab,
+  focusSourceTab,
+} from "#/demo/run-playground/index.ts";
 
 import { Arrangement } from "./arrangement.ts";
 import { DemoMessage } from "./demo-message.ts";
@@ -15,7 +21,7 @@ export const DemoPage = Html.component({
   model: Schema.Struct({ playback: Playback, tab: SourceTab, output: Output }),
   message: DemoMessage,
 }).make({
-  init: (step) => step.set({ playback: STOPPED, tab: "main", output: Output.Pending() }),
+  init: (step) => step.set({ playback: STOPPED, tab: SOURCE_TAB.main, output: Output.Pending() }),
   update: {
     Toggled: (step) => step.evolve({ playback: toggled }),
     Sought: (step, { time }) => step.evolve({ playback: (playback) => sought(playback, time) }),

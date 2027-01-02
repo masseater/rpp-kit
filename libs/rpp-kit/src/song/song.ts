@@ -3,7 +3,7 @@ import { Array as Arr, Match, Number as Num, Option, Order, pipe } from "effect"
 import { innermost, readItem } from "./item.ts";
 import { named, sectionsOf, timelineOf } from "./markers.ts";
 import type { Timeline } from "./markers.ts";
-import { PARAM_INDEX, ZERO, chunksOf, numberOr, paramOf, textOf } from "./nodes.ts";
+import { PARAM_INDEX, ORIGIN, chunksOf, numberOr, paramOf, textOf } from "./nodes.ts";
 import type { SongOutline, TrackOutline } from "./outline.ts";
 import type { Chunk, Line, Node, Param } from "./parse.ts";
 import { tempoMapOf } from "./tempo.ts";
@@ -15,9 +15,6 @@ type Placed = Readonly<{ chunk: Chunk; tempo: TempoMap }>;
 
 /** @hime5 rpp-kit.song.default-sample-rate */
 const DEFAULT_SAMPLE_RATE = 44_100;
-
-/** @hime5 rpp-kit.song.next */
-const NEXT = 1;
 
 const firstParam = (chunk: Chunk, token: string): Option.Option<Param> =>
   paramOf({ chunk, token, index: PARAM_INDEX.first });
@@ -46,7 +43,7 @@ const isOn = (line: Option.Option<Line>, index: number): boolean =>
   pipe(
     line,
     Option.flatMap((found) => Arr.get(found.params, index)),
-    (param) => numberOr(ZERO)(param) === ON,
+    (param) => numberOr(ORIGIN)(param) === ON,
   );
 
 const sliderValues = (js: Chunk): readonly string[] =>
@@ -83,7 +80,7 @@ const isLine =
 const stateOf = (chain: Chunk, index: number): FxState => {
   const bypass = pipe(Arr.take(chain.children, index), Arr.findLast(isLine("BYPASS")));
   const guid = pipe(
-    Arr.drop(chain.children, index + NEXT),
+    Arr.drop(chain.children, Num.increment(index)),
     Arr.takeWhile((node) => !isLine("BYPASS")(node)),
     Arr.findFirst(isLine("FXID")),
     Option.flatMap((line) => Arr.head(line.params)),
@@ -118,7 +115,7 @@ const fxOf = (chain: Chunk): readonly Fx[] =>
         Match.when(
           (found: Node): found is Chunk =>
             found.kind === "chunk" &&
-            pipe(Arr.get(chain.children, index - NEXT), Option.exists(isLine("BYPASS"))),
+            pipe(Arr.get(chain.children, Num.decrement(index)), Option.exists(isLine("BYPASS"))),
           (fx): readonly Fx[] => [fxAt(chain, fx, index)],
         ),
         Match.orElse((): readonly Fx[] => []),
@@ -162,7 +159,7 @@ const lengthOf = ({ markers, regions }: Timeline, tracks: readonly TrackOutline[
     regions,
     Arr.map(({ end }) => end),
   );
-  return Math.max(ZERO, ...itemEnds, ...markerTimes, ...regionEnds);
+  return Math.max(ORIGIN, ...itemEnds, ...markerTimes, ...regionEnds);
 };
 
 export const outlineSong = (root: Chunk): SongOutline => {

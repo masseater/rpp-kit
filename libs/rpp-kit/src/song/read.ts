@@ -1,6 +1,7 @@
 import { Array as Arr, Function as Fn, Option, pipe } from "effect";
 
 import { parseRpp } from "./parse.ts";
+import type { ParseError } from "./parse.ts";
 import { outlineSong } from "./song.ts";
 import type { Marker, Song, Track } from "./types.ts";
 
@@ -27,22 +28,26 @@ export type AllNamed<List extends readonly Named[], Name> = readonly Extract<
   Readonly<{ name: Name }>
 >[];
 
-export const readSong = (source: string): Song => {
-  const result = parseRpp(source);
-  if (result.status === "error") {
-    throw new Error(result.error.message);
+/** @hime5 rpp-kit.read.reading */
+type Reading =
+  | Readonly<{ status: "ok"; song: Song }>
+  | Readonly<{ status: "error"; error: ParseError }>;
+
+export const readSong = (source: string): Reading => {
+  const parsed = parseRpp(source);
+  if (parsed.status === "error") {
+    return parsed;
   }
-  return outlineSong(result.root).song;
+  return { status: "ok", song: outlineSong(parsed.root).song };
 };
 
 const firstNamed = <Element extends Named>(
   list: readonly Element[],
   name: string,
-): Element | undefined =>
+): Option.Option<Element> =>
   pipe(
     list,
     Arr.findFirst((element) => element.name === name),
-    Option.getOrUndefined,
   );
 
 const allNamed = <Element extends Named>(
@@ -66,7 +71,7 @@ export const trackNamed: {
     name: Name,
   ): FirstNamed<Tracks, Name>;
 } = Fn.dual(ARITY, (song: Tracked<readonly Track[]>, name: string) =>
-  firstNamed(song.tracks, name),
+  Option.getOrUndefined(firstNamed(song.tracks, name)),
 );
 
 export const tracksNamed: {
@@ -88,7 +93,7 @@ export const markerNamed: {
     name: Name,
   ): FirstNamed<Markers, Name>;
 } = Fn.dual(ARITY, (song: Marked<readonly Marker[]>, name: string) =>
-  firstNamed(song.markers, name),
+  Option.getOrUndefined(firstNamed(song.markers, name)),
 );
 
 export const markersNamed: {

@@ -2,8 +2,8 @@ import { List, Split, Stack, Surface, Visible } from "@r_masseater/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { SectionButtons, SongPlayer, Transport, isPlaying } from "#/play-song/index.ts";
-import type { PlaybackValue, PlayerEventValue } from "#/play-song/index.ts";
+import { SectionButtons, SongPlayer, Transport, isPlaying } from "#/demo/play-song/index.ts";
+import type { PlaybackValue, PlayerEventValue } from "#/demo/play-song/index.ts";
 
 import { Lanes } from "./lane.ts";
 import { SectionStrip } from "./section-strip.ts";

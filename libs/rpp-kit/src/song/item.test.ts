@@ -1,8 +1,7 @@
 import { Array as Arr, Match, Number as Num, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { readSong } from "./read.ts";
-import { mismatchesOf, songOf } from "./song.fixture.ts";
+import { mismatchesOf, songOf, songIn } from "./song.fixture.ts";
 
 test("選ばれたテイクのソースを、トリム・再生速度・ループ・開始位置のずれに合わせて鳴らす", () =>
   expect(mismatchesOf({ rpp: "case.rpp", truth: "truth.json" })).resolves.toStrictEqual([]));
@@ -43,7 +42,7 @@ test("SOFFS に拍の数が無ければ、秒をアイテムの位置のテン�
 >
 `;
 
-  expect(readSong(source).tracks).toMatchObject([
+  expect(songIn(source).tracks).toMatchObject([
     { items: [{ source: { kind: "midi", notes: [{ pitch: 62, start: 0, duration: 0.25 }] } }] },
   ]);
 });
@@ -79,7 +78,7 @@ const DIGITS = 4;
 
 test("PLAYRATE はテンポの変わり目をまたいでも、プロジェクトの拍に対してかける", () => {
   const starts = pipe(
-    readSong(RATE_RPP).tracks,
+    songIn(RATE_RPP).tracks,
     Arr.flatMap(({ items }) => items),
     Arr.flatMap(({ source }) =>
       Match.value(source).pipe(

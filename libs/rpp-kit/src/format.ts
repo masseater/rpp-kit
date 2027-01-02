@@ -17,7 +17,7 @@ const missingFiles = Effect.fn(function* missingFiles(file: string, assets: read
     assets,
     Effect.filter((asset) =>
       fileSystem.exists(path.resolve(directory, asset.text)).pipe(
-        Effect.orElseSucceed(() => false),
+        Effect.orDie,
         Effect.map((exists) => !exists),
       ),
     ),

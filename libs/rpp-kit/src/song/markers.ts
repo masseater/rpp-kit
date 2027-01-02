@@ -1,6 +1,14 @@
-import { Array as Arr, Option, Order, Record as Rec, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  Option,
+  Order,
+  Record as Rec,
+  String as Str,
+  pipe,
+  Number as Num,
+} from "effect";
 
-import { PARAM_INDEX, ZERO, linesOf, numberOr, textOf } from "./nodes.ts";
+import { PARAM_INDEX, ORIGIN, linesOf, numberOr, textOf } from "./nodes.ts";
 import type { MarkerOutline } from "./outline.ts";
 import type { Chunk, Line } from "./parse.ts";
 import type { Marker, Region, Section } from "./types.ts";
@@ -11,20 +19,17 @@ export type Timeline = Readonly<{ markers: readonly MarkerOutline[]; regions: re
 /** @hime5 rpp-kit.markers.region-flag */
 const REGION_FLAG = 2;
 
-/** @hime5 rpp-kit.markers.pair */
-const PAIR = 2;
-
-/** @hime5 rpp-kit.markers.next */
-const NEXT = 1;
+/** @hime5 rpp-kit.markers.lines-per-region */
+const LINES_PER_REGION = 2;
 
 const isRegion = (line: Line): boolean =>
-  numberOr(ZERO)(Arr.get(line.params, PARAM_INDEX.fourth)) % REGION_FLAG !== ZERO;
+  numberOr(ORIGIN)(Arr.get(line.params, PARAM_INDEX.fourth)) % REGION_FLAG !== ORIGIN;
 
 const outlineOf = (line: Line): MarkerOutline => {
   const name = Arr.get(line.params, PARAM_INDEX.third);
   const time = Arr.get(line.params, PARAM_INDEX.second);
-  const id = numberOr(ZERO)(Arr.get(line.params, PARAM_INDEX.first));
-  return { marker: { id, name: textOf(name), time: numberOr(ZERO)(time) }, name, time };
+  const id = numberOr(ORIGIN)(Arr.get(line.params, PARAM_INDEX.first));
+  return { marker: { id, name: textOf(name), time: numberOr(ORIGIN)(time) }, name, time };
 };
 
 const byTime = Order.mapInput(Order.Number, (marker: Marker) => marker.time);
@@ -45,7 +50,7 @@ const regionsOf = (lines: readonly Line[]): readonly Region[] =>
     Arr.map(outlineOf),
     Arr.groupBy(({ marker }) => String(marker.id)),
     Rec.values,
-    Arr.flatMap((group) => Arr.chunksOf(group, PAIR)),
+    Arr.flatMap((group) => Arr.chunksOf(group, LINES_PER_REGION)),
     Arr.map(regionOf),
     Arr.sortWith(({ start }) => start, Order.Number),
   );
@@ -73,7 +78,7 @@ const markerSections = (markers: readonly MarkerOutline[], length: number): read
     ordered,
     Arr.map((outline, index) => ({
       outline,
-      end: Option.match(Arr.get(ordered, index + NEXT), {
+      end: Option.match(Arr.get(ordered, Num.increment(index)), {
         onNone: () => length,
         onSome: (next) => next.marker.time,
       }),
