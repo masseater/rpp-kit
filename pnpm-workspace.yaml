@@ -19,14 +19,14 @@ catalog:
   "@effect/platform-node": 4.2.3
   "@effect/platform-node-shared": 4.2.3
   "@effect/vitest": 4.2.3
-  "@r_masseater/cloudflare-site": 0.8.2
-  "@r_masseater/content-modules": 0.1.2
-  "@r_masseater/msch": 0.226.0
-  "@r_masseater/og-card": 0.4.3
-  "@r_masseater/plover": 0.16.1
-  "@r_masseater/quinvaro": 0.5.6
-  "@r_masseater/web-vitals-flow": 0.15.8
-  "@r_masseater/workers-otel": 0.25.0
+  "@r_masseater/cloudflare-site": 0.9.0
+  "@r_masseater/content-modules": 0.2.0
+  "@r_masseater/msch": 0.228.2
+  "@r_masseater/og-card": 0.4.5
+  "@r_masseater/plover": 0.17.0
+  "@r_masseater/quinvaro": 0.5.7
+  "@r_masseater/web-vitals-flow": 0.15.9
+  "@r_masseater/workers-otel": 0.25.2
   "@resvg/resvg-js": 2.6.2
   "@types/node": 26.6.12
   "@typescript/typescript-wasip1-wasm": 7.2.0-dev.20261217.1
