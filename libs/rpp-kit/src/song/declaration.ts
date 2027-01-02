@@ -84,7 +84,7 @@ const trackParts = ({ tracks }: SongOutline): readonly Part[] =>
 
 /** @internal */
 export const declarationOf = (outline: SongOutline): readonly Part[] => [
-  'import type { readSong } from "rpp-kit";\ntype Song = ReturnType<typeof readSong>;\ntype Marker = Song["markers"][number];\ntype Track = Song["tracks"][number];\n',
+  'import type { readSong } from "rpp-kit";\ntype Song = Extract<ReturnType<typeof readSong>, { readonly status: "ok" }>["song"];\ntype Marker = Song["markers"][number];\ntype Track = Song["tracks"][number];\n',
   "export declare const song: {\n",
   ...tempoParts(outline),
   `  readonly tempoMap: Song["tempoMap"];\n  readonly sampleRate: ${String(outline.song.sampleRate)};\n  readonly length: number;\n  readonly markers: readonly [\n`,

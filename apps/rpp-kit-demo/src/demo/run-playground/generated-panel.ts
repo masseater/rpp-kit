@@ -1,0 +1,26 @@
+import { verbatim } from "@r_masseater/plover";
+import { Option } from "effect";
+import type { Html } from "effect/ui/html";
+
+import { messages } from "#/messages.ts";
+
+import { Pane } from "./pane.ts";
+import { Panel, PanelBody, PanelLabel } from "./panel.ts";
+import { playground } from "./sample.ts";
+
+/** @stability experimental */
+export const GeneratedPanel = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
+  const note = messages.text("generatedNote");
+  return Panel({
+    html,
+    height: { height: "lg" },
+    children: [
+      PanelLabel({
+        html,
+        label: verbatim(playground.panes.generated),
+        note: Option.some(note),
+      }),
+      PanelBody({ html, children: [Pane({ html, name: "generated" })] }),
+    ],
+  });
+};

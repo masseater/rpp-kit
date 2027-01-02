@@ -1,18 +1,17 @@
 import { Array as Arr, Match, Option, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { readSong } from "./read.ts";
-import { fromSong } from "./song.fixture.ts";
+import { fromSong, songIn } from "./song.fixture.ts";
 import type { Fx, FxParam } from "./types.ts";
 
-/** @hime5 rpp-kit.fx.test.first */
-const FIRST = 0;
+/** @hime5 rpp-kit.fx.test.perf-slot */
+const PERF_SLOT = 0;
 
-/** @hime5 rpp-kit.fx.test.second */
-const SECOND = 1;
+/** @hime5 rpp-kit.fx.test.scratch-slot */
+const SCRATCH_SLOT = 1;
 
-/** @hime5 rpp-kit.fx.test.third */
-const THIRD = 2;
+/** @hime5 rpp-kit.fx.test.limiter-slot */
+const LIMITER_SLOT = 2;
 
 /** @hime5 rpp-kit.fx.test.picked */
 type Picked = readonly FxParam[];
@@ -77,7 +76,7 @@ const fxAt = (index: number, picked: Picked): Promise<unknown> =>
   });
 
 test("1 つ目の FX は reascratch_perf で、64 本目より後ろのスライダーも番号付きで読む", () =>
-  expect(fxAt(FIRST, PERF)).resolves.toStrictEqual({
+  expect(fxAt(PERF_SLOT, PERF)).resolves.toStrictEqual({
     kind: "js",
     file: "ReaScratch/reascratch_perf.jsfx",
     guid: "{00000000-0000-0000-0000-000000000000}",
@@ -88,7 +87,7 @@ test("1 つ目の FX は reascratch_perf で、64 本目より後ろのスライ
   }));
 
 test("2 つ目の FX は bypass で、ファイルを選ぶスライダーはファイル名の文字列を持つ", () =>
-  expect(fxAt(SECOND, SCRATCH)).resolves.toStrictEqual({
+  expect(fxAt(SCRATCH_SLOT, SCRATCH)).resolves.toStrictEqual({
     kind: "js",
     file: "ReaScratch/reascratch.jsfx",
     guid: "{00000000-0000-0000-0000-000000000001}",
@@ -99,7 +98,7 @@ test("2 つ目の FX は bypass で、ファイルを選ぶスライダーはフ
   }));
 
 test("3 つ目の FX は offline で、引用符付きのファイル名を読む", () =>
-  expect(fxAt(THIRD, LIMITER)).resolves.toStrictEqual({
+  expect(fxAt(LIMITER_SLOT, LIMITER)).resolves.toStrictEqual({
     kind: "js",
     file: "Tukan/Turquoise Limiter S2 (Tukan)",
     guid: "{00000000-0000-0000-0000-000000000002}",
@@ -169,7 +168,7 @@ const CHAIN_RPP = `<REAPER_PROJECT 0.1 7.0 0
 `;
 
 test("JS 以外の FX は種類の名前だけを持ち、JS_SER などの付属のチャンクは FX に数えない", () => {
-  expect(readSong(CHAIN_RPP).tracks).toMatchObject([
+  expect(songIn(CHAIN_RPP).tracks).toMatchObject([
     {
       fx: [
         {

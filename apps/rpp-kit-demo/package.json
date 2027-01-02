@@ -7,6 +7,9 @@
   "imports": {
     "#/*": "./src/*"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
     "@codemirror/autocomplete": "catalog:",
     "@codemirror/lang-javascript": "catalog:",
@@ -30,14 +33,12 @@
     "@effect/platform-node-shared": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
-    "@opentelemetry/api": "catalog:",
     "@r_masseater/og-card": "catalog:",
     "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/web-vitals-flow": "catalog:",
     "@resvg/resvg-js": "catalog:",
     "alchemy": "catalog:stack",
     "happy-dom": "catalog:",
-    "miniflare": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
     "satori": "catalog:",

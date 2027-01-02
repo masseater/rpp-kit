@@ -1,0 +1,36 @@
+import { Grid, Stack } from "@r_masseater/plover/ui";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
+
+import { ConsolePanel } from "./console-panel.ts";
+import { GeneratedPanel } from "./generated-panel.ts";
+import type { OutputValue } from "./output.ts";
+import { PlaygroundMount } from "./playground-mount.ts";
+import { SourcePanel } from "./source-panel.ts";
+import type { TabHandlers } from "./source-panel.ts";
+import type { SourceTabValue } from "./tabs.ts";
+
+/** @stability experimental */
+export const Playground = <Msg>({
+  html,
+  tab,
+  output,
+  onChoose,
+  onMove,
+  onReport,
+}: Readonly<{
+  html: Html.H<Msg>;
+  tab: SourceTabValue;
+  output: OutputValue;
+  onReport: (output: OutputValue) => Msg;
+}> &
+  TabHandlers<Msg>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
+  Stack(html.section, { gap: "sm" })
+    .onMount(PlaygroundMount().pipe(Mount.map((reported) => onReport(reported))))
+    .children(
+      Grid(html.div, { columns: 2, gap: "sm" }).children(
+        SourcePanel({ html, tab, onChoose, onMove }),
+        GeneratedPanel(html),
+      ),
+      ConsolePanel({ html, output }),
+    );

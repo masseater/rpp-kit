@@ -1,11 +1,11 @@
-import { Array as Arr, Match, Option, Order, pipe } from "effect";
+import { Array as Arr, Match, Option, Order, pipe, Number as Num } from "effect";
 
 import { midiNotes } from "./midi.ts";
 import type { MidiClip } from "./midi.ts";
-import { PARAM_INDEX, ZERO, chunksOf, numberOr, paramOf, textOf } from "./nodes.ts";
+import { PARAM_INDEX, ORIGIN, chunksOf, numberOr, paramOf, textOf } from "./nodes.ts";
 import type { Chunk, Line, Node, Param } from "./parse.ts";
 import type { TempoMap } from "./tempo.ts";
-import type { Item, Note, Source } from "./types.ts";
+import type { MediaItem, Note, Source } from "./types.ts";
 
 /** @hime5 rpp-kit.item.mark */
 type Mark = Readonly<{ line: Line; index: number }>;
@@ -28,9 +28,6 @@ const NORMAL_RATE = 1;
 /** @hime5 rpp-kit.item.epsilon */
 const EPSILON = 1e-9;
 
-/** @hime5 rpp-kit.item.next */
-const NEXT = 1;
-
 /** @hime5 rpp-kit.item.before-first */
 const BEFORE_FIRST = -1;
 
@@ -52,8 +49,8 @@ const marksOf = (item: Chunk): readonly Mark[] =>
 const takeChildren =
   (item: Chunk, starts: readonly number[]) =>
   (start: number, take: number): readonly Node[] => {
-    const end = Option.getOrElse(Arr.get(starts, take + NEXT), () => item.children.length);
-    return pipe(item.children, Arr.take(end), Arr.drop(start + NEXT));
+    const end = Option.getOrElse(Arr.get(starts, Num.increment(take)), () => item.children.length);
+    return pipe(item.children, Arr.take(end), Arr.drop(Num.increment(start)));
   };
 
 const isSelected = ({ line }: Mark): boolean =>
@@ -77,21 +74,21 @@ const selectedTake = (item: Chunk): Chunk => {
   return pipe(
     marks,
     Arr.findFirstIndex(isSelected),
-    Option.flatMap((selected) => Arr.get(takes, selected + NEXT)),
+    Option.flatMap((selected) => Arr.get(takes, Num.increment(selected))),
     Option.orElse(() => Arr.head(takes)),
     Option.getOrElse(() => item),
   );
 };
 
 const loopsOf = ({ window, loop }: Placement, length: number): readonly number[] =>
-  Match.value(loop && length > ZERO).pipe(
+  Match.value(loop && length > ORIGIN).pipe(
     Match.when(true, () =>
       Arr.range(
         Math.floor(window.offset / length),
         Math.ceil((window.offset + window.length) / length),
       ),
     ),
-    Match.orElse(() => [ZERO]),
+    Match.orElse(() => [ORIGIN]),
   );
 
 const placedNotes = (clip: MidiClip, placement: Placement): readonly Note[] => {
@@ -156,17 +153,17 @@ type OffsetBase = Readonly<{ position: number; tempo: TempoMap }>;
 
 const offsetOf = (take: Chunk, { position, tempo }: OffsetBase): number =>
   Option.match(paramOf({ chunk: take, token: "SOFFS", index: PARAM_INDEX.second }), {
-    onSome: (quarters) => numberOr(ZERO)(Option.some(quarters)),
-    onNone: () => numberOr(ZERO)(firstParam(take, "SOFFS")) * tempo.quartersPerSecondAt(position),
+    onSome: (quarters) => numberOr(ORIGIN)(Option.some(quarters)),
+    onNone: () => numberOr(ORIGIN)(firstParam(take, "SOFFS")) * tempo.quartersPerSecondAt(position),
   });
 
 /** @hime5 rpp-kit.item.item-input */
 export type ItemInput = Readonly<{ item: Chunk; tempo: TempoMap }>;
 
-export const readItem = ({ item, tempo }: ItemInput): Item => {
+export const readItem = ({ item, tempo }: ItemInput): MediaItem => {
   const take = selectedTake(item);
-  const position = numberOr(ZERO)(firstParam(item, "POSITION"));
-  const length = numberOr(ZERO)(firstParam(item, "LENGTH"));
+  const position = numberOr(ORIGIN)(firstParam(item, "POSITION"));
+  const length = numberOr(ORIGIN)(firstParam(item, "LENGTH"));
   const base = tempo.beatAt(position);
   const rate = numberOr(NORMAL_RATE)(firstParam(take, "PLAYRATE"));
   const placement: Placement = {
@@ -176,7 +173,7 @@ export const readItem = ({ item, tempo }: ItemInput): Item => {
       offset: offsetOf(take, { position, tempo }),
       rate,
     },
-    loop: numberOr(ZERO)(firstParam(item, "LOOP")) === LOOP_ON,
+    loop: numberOr(ORIGIN)(firstParam(item, "LOOP")) === LOOP_ON,
     tempo,
   };
   return {

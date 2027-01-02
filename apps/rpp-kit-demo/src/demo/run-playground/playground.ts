@@ -1,0 +1,53 @@
+import { Effect, FiberHandle, Match, Ref } from "effect";
+import { mapRpp } from "rpp-kit";
+
+import { songSource as source } from "#/demo/song/index.ts";
+
+import { checkerThread } from "./checker-thread.ts";
+import { generatedPane, mainPane, scopedEditor } from "./editors.ts";
+import { executor } from "./execution.ts";
+import type { Report } from "./output.ts";
+import { rppPane, songOf } from "./rpp-pane.ts";
+import { playground } from "./sample.ts";
+
+/** @hime5 rpp-kit-demo.playground.panes */
+export type Panes = Readonly<{ rpp: HTMLElement; generated: HTMLElement; main: HTMLElement }>;
+
+/**
+ * @hime5 rpp-kit-demo.playground.session
+ * @stability experimental
+ */
+export type Session = Readonly<{ panes: Panes; report: Report }>;
+
+const declaration = (): string =>
+  Match.value(mapRpp(source)).pipe(
+    Match.discriminatorsExhaustive("status")({
+      ok: ({ code }) => code,
+      error: () => "",
+    }),
+  );
+
+/** @stability experimental */
+export const runPlayground = Effect.fn(function* runPlayground({ panes, report }: Session) {
+  const code = declaration();
+  const worker = yield* checkerThread(code);
+  const song = yield* songOf(source).pipe(Effect.flatMap((json) => Ref.make(json)));
+  const fork = yield* FiberHandle.makeRuntime<never>();
+  const generated = yield* scopedEditor({
+    host: panes.generated,
+    doc: code,
+    extensions: generatedPane(worker),
+  });
+  const onChecked = executor({ worker, song, report, fork });
+  const main = yield* scopedEditor({
+    host: panes.main,
+    doc: playground.usage,
+    extensions: mainPane({ worker, onChecked }),
+  });
+  yield* scopedEditor({
+    host: panes.rpp,
+    doc: source,
+    extensions: rppPane({ worker, generated, main, song }),
+  });
+  return yield* Effect.never;
+});

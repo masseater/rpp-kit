@@ -6,16 +6,18 @@ The [demo](https://masseater.dev/rpp-kit/) reads `intro.rpp` of [Timmy Time Adve
 
 ## Read a project
 
-`readSong` takes the text of a project and returns the song.
+`readSong` takes the text of a project and returns the song, or the place where the text breaks the format.
 
 ```ts
 import { readSong } from "rpp-kit";
 
-const song = readSong(text);
-for (const track of song.tracks) {
-  for (const item of track.items) {
-    if (item.source.kind === "midi") {
-      console.log(track.name, item.source.notes);
+const read = readSong(text);
+if (read.status === "ok") {
+  for (const track of read.song.tracks) {
+    for (const item of track.items) {
+      if (item.source.kind === "midi") {
+        console.log(track.name, item.source.notes);
+      }
     }
   }
 }

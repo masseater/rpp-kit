@@ -16,12 +16,15 @@ const INK = {
   green: { lightness: 0.52, chroma: 0.15, hue: 150 },
 } as const;
 
+/** @hime5 rpp-kit-demo.theme.color-scheme */
+const COLOR_SCHEME = "light";
+
 /**
  * @hime5 rpp-kit-demo.theme.theme
  * @stability experimental
  */
 export const theme = defineTheme({
-  colorScheme: "light",
+  colorScheme: COLOR_SCHEME,
   light: {
     background: INK.paper,
     foreground: INK.text,

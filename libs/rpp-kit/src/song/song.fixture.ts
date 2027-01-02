@@ -7,6 +7,7 @@ import {
   Match,
   Option,
   Schema,
+  flow,
   pipe,
 } from "effect";
 
@@ -42,12 +43,25 @@ const readFixture = Effect.fn(function* readFixture(name: string) {
   return yield* fileSystem.readFileString(new URL(`fixtures/${name}`, import.meta.url).pathname);
 });
 
-export type Reading<Result> = Readonly<{ name: string; read: (song: Song) => Result }>;
+export type Reading<Value> = Readonly<{ name: string; read: (song: Song) => Value }>;
 
-export const fromSong = <Result>({ name, read }: Reading<Result>): Promise<Result> =>
-  runtime.runPromise(Effect.map(readFixture(name), (text) => read(readSong(text))));
+export const songIn = flow(
+  readSong,
+  Option.liftPredicate((read) => read.status === "ok"),
+  Option.map(({ song }) => song),
+  Option.getOrThrow,
+);
 
-export const songOf = (name: string): Promise<Song> => fromSong({ name, read: (song) => song });
+export const fromSong = flow(
+  <Value>({ name, read }: Reading<Value>) =>
+    Effect.map(readFixture(name), (text) => read(songIn(text))),
+  runtime.runPromise,
+);
+
+export const songOf = flow(
+  (name: string) => Effect.map(readFixture(name), songIn),
+  runtime.runPromise,
+);
 
 const near = (left: number, right: number): boolean => Math.abs(left - right) <= TOLERANCE;
 
@@ -74,7 +88,7 @@ const differs = ([expected, actual]: readonly [Played, Played]): boolean =>
 const compare = Effect.fn(function* compare({ rpp, truth }: Comparison) {
   const rppText = yield* readFixture(rpp);
   const truthText = yield* readFixture(truth);
-  const song = readSong(rppText);
+  const song = songIn(rppText);
   const tracks = yield* Schema.decodeEffect(Truth)(truthText);
   return pipe(
     tracks,
@@ -94,5 +108,4 @@ const compare = Effect.fn(function* compare({ rpp, truth }: Comparison) {
   );
 });
 
-export const mismatchesOf = (comparison: Comparison): Promise<readonly unknown[]> =>
-  runtime.runPromise(compare(comparison));
+export const mismatchesOf = flow(compare, runtime.runPromise);

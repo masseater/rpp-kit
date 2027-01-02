@@ -1,6 +1,6 @@
-import { Array as Arr, Match, Option, pipe } from "effect";
+import { Array as Arr, Match, Option, pipe, Number as Num } from "effect";
 
-import { PARAM_INDEX, ZERO, chunksOf, linesOf, numberOr, paramOf } from "./nodes.ts";
+import { PARAM_INDEX, ORIGIN, chunksOf, linesOf, numberOr, paramOf } from "./nodes.ts";
 import type { Spanned, TempoOutline } from "./outline.ts";
 import type { Chunk, Line } from "./parse.ts";
 import type { TempoPoint } from "./types.ts";
@@ -35,11 +35,8 @@ const METER_BASE = 0x1_00_00;
 /** @hime5 rpp-kit.tempo.linear-shape */
 const LINEAR_SHAPE = 0;
 
-/** @hime5 rpp-kit.tempo.half */
-const HALF = 2;
-
-/** @hime5 rpp-kit.tempo.next */
-const NEXT = 1;
+/** @hime5 rpp-kit.tempo.ramp-mean-divisor */
+const RAMP_MEAN_DIVISOR = 2;
 
 /** @hime5 rpp-kit.tempo.pt-index */
 const PT_INDEX = { time: 0, bpm: 1, shape: 2, meter: 3 } as const;
@@ -57,8 +54,8 @@ const projectTempo = (root: Chunk): TempoOutline => ({
 
 const meterOf = (line: Line, previous: Meter): Meter =>
   pipe(
-    numberOr(ZERO)(Arr.get(line.params, PT_INDEX.meter)),
-    Option.liftPredicate((packed: number) => packed > ZERO),
+    numberOr(ORIGIN)(Arr.get(line.params, PT_INDEX.meter)),
+    Option.liftPredicate((packed: number) => packed > ORIGIN),
     Option.match({
       onNone: () => previous,
       onSome: (packed) => ({
@@ -70,7 +67,7 @@ const meterOf = (line: Line, previous: Meter): Meter =>
 
 const shapeOf = (line: Line): TempoPoint["shape"] =>
   Arr.get(line.params, PT_INDEX.shape).pipe(
-    numberOr(ZERO),
+    numberOr(ORIGIN),
     Match.value,
     Match.when(LINEAR_SHAPE, () => "linear" as const),
     Match.orElse(() => "square" as const),
@@ -95,8 +92,8 @@ const envelopeOf = (root: Chunk, project: TempoOutline): Envelope => {
     return { value: numberOr(project.bpm.value)(param), param };
   };
   return {
-    points: Arr.zipWith(lines, Arr.drop(meters, NEXT), (line, meter) => ({
-      time: numberOr(ZERO)(Arr.get(line.params, PT_INDEX.time)),
+    points: Arr.zipWith(lines, Arr.tailNonEmpty(meters), (line, meter) => ({
+      time: numberOr(ORIGIN)(Arr.get(line.params, PT_INDEX.time)),
       bpm: bpmOf(line).value,
       ...meter,
       shape: shapeOf(line),
@@ -106,29 +103,32 @@ const envelopeOf = (root: Chunk, project: TempoOutline): Envelope => {
 };
 
 const beatsWithin = (ramp: Ramp, seconds: number): number =>
-  (ramp.bpm * seconds + (ramp.slope * seconds * seconds) / HALF) / SECONDS_PER_MINUTE;
+  (ramp.bpm * seconds + (ramp.slope * seconds * seconds) / RAMP_MEAN_DIVISOR) / SECONDS_PER_MINUTE;
 
 const secondsWithin = (ramp: Ramp, beats: number): number => {
   const scaled = beats * SECONDS_PER_MINUTE;
-  return (HALF * scaled) / (ramp.bpm + Math.sqrt(ramp.bpm * ramp.bpm + HALF * ramp.slope * scaled));
+  return (
+    (RAMP_MEAN_DIVISOR * scaled) /
+    (ramp.bpm + Math.sqrt(ramp.bpm * ramp.bpm + RAMP_MEAN_DIVISOR * ramp.slope * scaled))
+  );
 };
 
 const rampsOf = (points: readonly TempoPoint[]): readonly Ramp[] =>
   pipe(
     points,
     Arr.map((point, index) => {
-      const next = Arr.get(points, index + NEXT);
+      const next = Arr.get(points, Num.increment(index));
       const duration = Option.match(next, {
         onNone: () => Number.POSITIVE_INFINITY,
-        onSome: (found) => Math.max(ZERO, found.time - point.time),
+        onSome: (found) => Math.max(ORIGIN, found.time - point.time),
       });
       const slope = pipe(
         next,
         Option.filter(
-          (found) => point.shape === "linear" && found.bpm !== point.bpm && duration > ZERO,
+          (found) => point.shape === "linear" && found.bpm !== point.bpm && duration > ORIGIN,
         ),
         Option.match({
-          onNone: () => ZERO,
+          onNone: () => ORIGIN,
           onSome: (found) => (found.bpm - point.bpm) / duration,
         }),
       );
@@ -138,7 +138,7 @@ const rampsOf = (points: readonly TempoPoint[]): readonly Ramp[] =>
 
 const segmentsOf = (points: readonly TempoPoint[]): readonly Segment[] => {
   const ramps = rampsOf(points);
-  const beats = Arr.scan(ramps, ZERO, (beat, ramp) => beat + beatsWithin(ramp, ramp.duration));
+  const beats = Arr.scan(ramps, ORIGIN, (beat, ramp) => beat + beatsWithin(ramp, ramp.duration));
   return Arr.zipWith(ramps, beats, (ramp, beat) => ({ ...ramp, beat }));
 };
 
@@ -148,11 +148,11 @@ const lastWhere = (segments: readonly Segment[], reached: (segment: Segment) => 
     Arr.findLast(reached),
     Option.orElse(() => Arr.head(segments)),
     Option.getOrElse(() => ({
-      time: ZERO,
-      beat: ZERO,
+      time: ORIGIN,
+      beat: ORIGIN,
       bpm: DEFAULTS.bpm,
-      slope: ZERO,
-      duration: ZERO,
+      slope: ORIGIN,
+      duration: ORIGIN,
     })),
   );
 
@@ -162,7 +162,7 @@ export const tempoMapOf = (root: Chunk): TempoMap => {
   const points = Arr.match(envelope.points, {
     onEmpty: (): readonly TempoPoint[] => [
       {
-        time: ZERO,
+        time: ORIGIN,
         bpm: project.bpm.value,
         numerator: project.numerator.value,
         denominator: project.denominator.value,

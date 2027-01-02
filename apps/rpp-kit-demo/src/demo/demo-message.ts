@@ -1,8 +1,8 @@
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
 
-import { PlayerEvent } from "#/play-song/index.ts";
-import { Output, SourceTab } from "#/run-playground/index.ts";
+import { PlayerEvent } from "#/demo/play-song/index.ts";
+import { Output, SourceTab } from "#/demo/run-playground/index.ts";
 
 /**
  * @hime5 rpp-kit-demo.demo-message.demo-message

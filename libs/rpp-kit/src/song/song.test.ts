@@ -5,8 +5,8 @@ import { expect, test } from "vite-plus/test";
 import { declarationOf } from "./declaration.ts";
 import type { SongOutline } from "./outline.ts";
 import { parseRpp } from "./parse.ts";
-import { markerNamed, markersNamed, readSong, trackNamed, tracksNamed } from "./read.ts";
-import { fromSong, songOf } from "./song.fixture.ts";
+import { markerNamed, markersNamed, trackNamed, tracksNamed } from "./read.ts";
+import { fromSong, songOf, songIn } from "./song.fixture.ts";
 import { outlineSong } from "./song.ts";
 
 /** @hime5 rpp-kit.song.test.small-rpp */
@@ -79,14 +79,14 @@ test("素材のファイルを、.rpp の中の位置と一緒に挙げる", () 
 });
 
 test("テンポと拍子とサンプルレートを読む", () => {
-  expect(readSong(SMALL_RPP)).toMatchObject({
+  expect(songIn(SMALL_RPP)).toMatchObject({
     tempo: { bpm: 120, numerator: 3, denominator: 4 },
     sampleRate: 44_100,
   });
 });
 
 test("マーカーを名前で引け、区間は次のマーカーか曲の終わりまで続く", () => {
-  const song = readSong(SMALL_RPP);
+  const song = songIn(SMALL_RPP);
 
   expect(markerNamed(song, "Big Chorus")).toStrictEqual({ id: 2, name: "Big Chorus", time: 4 });
   expect(song).toMatchObject({
@@ -99,7 +99,7 @@ test("マーカーを名前で引け、区間は次のマーカーか曲の終�
 });
 
 test("MIDI のノートを秒に直し、項目の位置を足す", () => {
-  expect(trackNamed(readSong(SMALL_RPP), "Keys")).toMatchObject({
+  expect(trackNamed(songIn(SMALL_RPP), "Keys")).toMatchObject({
     items: [
       {
         source: {
@@ -115,7 +115,7 @@ test("MIDI のノートを秒に直し、項目の位置を足す", () => {
 });
 
 test("音声の項目は素材のファイル名を持ち、トラックは並び順の番号と GUID を持つ", () => {
-  expect(readSong(SMALL_RPP).tracks).toMatchObject([
+  expect(songIn(SMALL_RPP).tracks).toMatchObject([
     { index: 0, guid: "{00000000-0000-0000-0000-000000000010}", name: "Keys" },
     {
       index: 1,
@@ -136,7 +136,7 @@ test("閉じていないチャンクは、開いた位置をエラーにする",
 test("同じ名前のマーカーも全部残り、時刻の順に並び、名前で最初のものと全部を引ける", () => {
   const source =
     "<REAPER_PROJECT 0.1 7.0 0\n  TEMPO 120 4 4\n  MARKER 3 4 Am7 0\n  MARKER 1 0 Am7 0\n  MARKER 2 2 G7 0\n>\n";
-  const song = readSong(source);
+  const song = songIn(source);
 
   expect({
     first: markerNamed(song, "Am7"),
@@ -179,7 +179,7 @@ test("名前の無いマーカーは、前の区間を切るが、マーカー�
   const source =
     '<REAPER_PROJECT 0.1 7.0 0\n  MARKER 1 0 Am 0\n  MARKER 2 2 "" 0\n  MARKER 3 4 Em 0\n>\n';
 
-  expect(readSong(source)).toStrictEqual(
+  expect(songIn(source)).toStrictEqual(
     expect.objectContaining({
       markers: [
         { id: 1, name: "Am", time: 0 },
@@ -227,7 +227,7 @@ const MEDIA_RPP = `<REAPER_PROJECT 0.1 7.0 0
 `;
 
 test("動画と画像の SOURCE VIDEO は video にし、SECTION は中の SOURCE を読む", () => {
-  expect(trackNamed(readSong(MEDIA_RPP), "Media")).toMatchObject({
+  expect(trackNamed(songIn(MEDIA_RPP), "Media")).toMatchObject({
     items: [
       { source: { kind: "video", file: "clip.mp4" } },
       { source: { kind: "video", file: "cover.png" } },
@@ -256,7 +256,7 @@ test("リージョンだけの曲では、区間はリージョンを開始の�
 >
 `;
 
-  expect(readSong(source).sections).toStrictEqual([
+  expect(songIn(source).sections).toStrictEqual([
     { name: "Verse", start: 0, end: 8 },
     { name: "Chorus", start: 8, end: 16 },
   ]);
@@ -279,5 +279,5 @@ test("名前で引くと最初のトラックを返し、pipe からも使える
   }));
 
 test("無い名前で引くと何も返さない", () => {
-  expect(trackNamed(readSong(SMALL_RPP), "Bass")).toBeUndefined();
+  expect(trackNamed(songIn(SMALL_RPP), "Bass")).toBeUndefined();
 });

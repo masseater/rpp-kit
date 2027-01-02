@@ -3,8 +3,7 @@ import { Array as Arr, Schema, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import { parseRpp } from "./parse.ts";
-import { readSong } from "./read.ts";
-import { mismatchesOf, songOf } from "./song.fixture.ts";
+import { mismatchesOf, songOf, songIn } from "./song.fixture.ts";
 import { tempoMapOf } from "./tempo.ts";
 import type { TempoMap } from "./tempo.ts";
 
@@ -31,7 +30,7 @@ test("TEMPO 行とテンポの線が食い違えば、テンポの線を使う",
 >
 `;
 
-  expect(readSong(source)).toMatchObject({
+  expect(songIn(source)).toMatchObject({
     tempo: { bpm: 128, numerator: 3, denominator: 8 },
     tempoMap: [{ time: 0, bpm: 128, numerator: 3, denominator: 8, shape: "square" }],
   });
@@ -61,11 +60,8 @@ const STEP_SECONDS = 0.5;
 /** @hime5 rpp-kit.tempo.test.tolerance */
 const TOLERANCE = 1e-6;
 
-/** @hime5 rpp-kit.tempo.test.first */
-const FIRST = 0;
-
-/** @hime5 rpp-kit.tempo.test.next */
-const NEXT = 1;
+/** @hime5 rpp-kit.tempo.test.start-seconds */
+const START_SECONDS = 0;
 
 /** @hime5 rpp-kit.tempo.test.separator */
 const SEPARATOR = "\n";
@@ -100,7 +96,7 @@ type PointSpec = (typeof TempoPoints.Type)[number];
 const SECONDS_TO_PROBE = Arr.makeBy(PROBE_COUNT, (index) => index * STEP_SECONDS);
 
 const tempoMapOfPoints = (points: readonly PointSpec[]): TempoMap => {
-  const times = Arr.scan(points, FIRST, (time, { gap }) => time + gap * STEP_SECONDS);
+  const times = Arr.scan(points, START_SECONDS, (time, { gap }) => time + gap * STEP_SECONDS);
   const lines = pipe(
     points,
     Arr.map(({ bpm, shape }, index) => `    PT ${times[index]} ${bpm} ${shape}`),
@@ -124,7 +120,7 @@ it.prop(
     return (
       pipe(beats, Arr.every(Number.isFinite)) &&
       pipe(
-        Arr.zip(beats, Arr.drop(beats, NEXT)),
+        Arr.zip(beats, Arr.tailNonEmpty(beats)),
         Arr.every(([before, after]) => after >= before - TOLERANCE),
       )
     );
